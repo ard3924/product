@@ -16,7 +16,7 @@ const Home = () => {
     const [products, SetProducts] = useState([])
 
     useEffect(() => {
-        axios.get('http://localhost:5000/prod/')
+        axios.get('/api/prod/')
             .then(response => {
                 console.log(response.data);
                 SetProducts(response.data)
@@ -31,7 +31,7 @@ const Home = () => {
     }, []);
 
     const deleteProduct = (id) => {
-        axiosInstance.delete(`http://localhost:5000/prod/delete/${id}`)
+        axiosInstance.delete(`/prod/delete/${id}`)
             .then(response => {
                 window.location.reload();
             }

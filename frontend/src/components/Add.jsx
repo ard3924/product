@@ -21,7 +21,7 @@ const Add = () => {
     function submitform(e) {
       e.preventDefault();
       if (location.state!=null){
-        axiosInstance.put(`/api/prod/edit/${location.state.product._id}`,form)
+        axiosInstance.put(`/prod/edit/${location.state.product._id}`,form)
         .then((res)=>{
             console.log('Product updated:', res.data);
             alert('Product updated successfully!')
@@ -35,7 +35,7 @@ const Add = () => {
         })
       }
       else{
-        axiosInstance.post('/api/localhost:5000/prod/add', form)
+        axiosInstance.post('/prod/add', form)
             .then((res) => {
                 console.log('Product added:', res.data);
                 alert('Product added successfully!');
